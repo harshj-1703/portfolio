@@ -13,7 +13,7 @@ export const GITHUB_USERNAME = "harshj-1703";
 export const socialMediaLinks: SocialMediaLink[] = [
   {
     name: "Email",
-    url: "mailto:harshjolapara1703@google.com",
+    url: "mailto:harshjolapara1703@gmail.com",
     logo: "/logos/Email.svg",
   },
   {
@@ -45,20 +45,23 @@ export const projects: Project[] = [
       "A full-stack AI application that answers spiritual and life questions using the Bhagavad Gita as a knowledge base. Backend is Flask API; frontend is React/TypeScript SPA built with Vite.",
     image: "/projects/shreemad_bhagvadgeeta_api.png",
     link: "http://bhagvadgitagpt-by-hj.netlify.app/",
+    tags: ["React", "TypeScript", "Flask", "GenAI"],
   },
   {
     name: "Government Document Management",
     description:
-      "B.Tech Final Year Project — MERN Stack website using ReactJS frontend and NodeJS backend API. Firebase for mobile OTP, Storage, User Management and Email.",
+      "B.Tech Final Year Project - MERN Stack website using ReactJS frontend and NodeJS backend API. Firebase for mobile OTP, Storage, User Management and Email.",
     image: "/projects/gov_doc.png",
     link: "https://github.com/harshj-1703/Government-Docs-Manager",
+    tags: ["MongoDB", "Express", "React", "Node.js", "Firebase"],
   },
   {
     name: "Government Document Management App",
     description:
-      "B.Tech Final Year Project — Flutter mobile app to verify documents generated in the Government Document Management website via QR Code scanning.",
+      "B.Tech Final Year Project - Flutter mobile app to verify documents generated in the Government Document Management website via QR Code scanning.",
     image: "/projects/gov_doc.png",
     link: "https://github.com/harshj-1703/Government-Docs-Manager-Flutter-App",
+    tags: ["Flutter", "Firebase", "QR Code"],
   },
   {
     name: "HJ Donation",
@@ -66,6 +69,7 @@ export const projects: Project[] = [
       "HJ Donation helps underprivileged individuals by offering old clothing and items. Uses Entity Framework and MSSQL. Includes admin panel; each item supports 4 photos.",
     image: "/projects/hj_donation.png",
     link: "https://github.com/harshj-1703/HJ_Donation_.net",
+    tags: ["ASP.NET", "Entity Framework", "MSSQL"],
   },
   {
     name: "Student Interest Subject Choice ChatBot",
@@ -73,6 +77,7 @@ export const projects: Project[] = [
       "NLP AI project that helps students select elective subjects for the ICT department based on their description and interest.",
     image: "/projects/student_choice.png",
     link: "https://github.com/harshj-1703/Student-Elective_Subject-Web-FLASK-AI",
+    tags: ["Python", "Flask", "NLP"],
   },
   {
     name: "GET-SET-WORK",
@@ -80,6 +85,7 @@ export const projects: Project[] = [
       "App connecting job seekers and companies using Flutter and Firebase. Includes Google Ads, Firebase storage, OTP verification, and more.",
     image: "/projects/getsetwork.png",
     link: "",
+    tags: ["Flutter", "Firebase", "Google Ads"],
   },
   {
     name: "Shreemad Bhagavad Gita App",
@@ -87,6 +93,7 @@ export const projects: Project[] = [
       "Flutter app available in Hindi and English with Bhagavad Gita teachings. Available on the Play Store.",
     image: "/projects/shreemad_bhagvadgeeta.png",
     link: "https://play.google.com/store/apps/details?id=com.shreemad_bhagvadgita.shreemad_bhagvadgita&hl=en",
+    tags: ["Flutter", "Android", "Play Store"],
   },
 ];
 
@@ -315,11 +322,54 @@ export const technologies: TechCategory[] = [
   },
 ];
 
+export const AWS_SAA_LINK =
+  "https://www.credly.com/badges/ac14b524-0f95-4853-900d-7222f4a1851f/public_url";
+export const AWS_CCP_LINK =
+  "https://www.credly.com/badges/93836703-4772-42d2-b6d9-97477fc2a85b/public_url";
+
 export const achievements: Achievement[] = [
   {
-    title:
-      "AWS Knowledge: Amazon Connect Communications Specialist - Training Badge",
+    title: "AWS Certified Solutions Architect – Associate",
     issuer: "Amazon Web Services (AWS)",
+    kind: "certification",
+    year: "Nov 29, 2026",
+    expiry: "Nov 29, 2029",
+    downloadLink: null,
+    verifyLink: AWS_SAA_LINK,
+    badge: "/badges/aws-solutions-architect-associate.png",
+  },
+  {
+    title: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services (AWS)",
+    kind: "certification",
+    year: "Feb 2026",
+    expiry: "Nov 29, 2029",
+    downloadLink: null,
+    verifyLink: AWS_CCP_LINK,
+    badge: "/badges/aws-cloud-practitioner.png",
+  },
+  {
+    title: "ISRO Space Start Program",
+    issuer: "ISRO",
+    kind: "achievement",
+    year: "Aug 2023",
+    expiry: null,
+    downloadLink: "/achievements/ISRO-Certificate.png",
+    verifyLink: null,
+  },
+  {
+    title: "Google Cloud Ready Facilitator Program - 3rd Milestone",
+    issuer: "Google",
+    kind: "achievement",
+    year: null,
+    expiry: null,
+    downloadLink: "/achievements/Google cloud 3rd milestone.png",
+    verifyLink: null,
+  },
+  {
+    title: "AWS Knowledge: Amazon Connect Communications Specialist",
+    issuer: "Amazon Web Services (AWS) · Training Badge",
+    kind: "training",
     year: "May 2026",
     expiry: null,
     downloadLink: null,
@@ -327,62 +377,41 @@ export const achievements: Achievement[] = [
       "https://www.credly.com/badges/d5a636b4-2956-40a3-adf7-5eacd051064a",
   },
   {
-    title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services (AWS)",
-    year: "Feb 2026",
-    expiry: "Feb 2029",
-    downloadLink: null,
-    verifyLink:
-      "https://www.linkedin.com/redir/redirect/?url=https%3A%2F%2Fwww.credly.com%2Fbadges%2F93836703-4772-42d2-b6d9-97477fc2a85b%2Flinked_in_profile&urlhash=Nm8f&isSdui=true&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BwwGbc6FbSJKzWxT6u0jYaQ%3D%3D",
-  },
-  {
-    title: "ISRO Space Start Program",
-    issuer: "ISRO",
-    year: "08/2023",
+    title:
+      "Student Interest Group - Leadership, Goal Setting & Change Management",
+    issuer: "SIG",
+    kind: "training",
+    year: null,
     expiry: null,
-    downloadLink: "/achievements/ISRO-Certificate.png",
+    downloadLink: "/achievements/SIG.png",
     verifyLink: null,
   },
   {
     title: "Fundamentals of MCP & MCP Automation in Production",
     issuer: "Hugging Face",
+    kind: "training",
     year: "Mar 2026",
     expiry: null,
     downloadLink: null,
     verifyLink:
-      "https://www.linkedin.com/redir/redirect/?url=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Fmcp-course%2Fcertificates%2Fresolve%2Fmain%2Fcertificates%2Fharshj-1703%2F2026-03-04.png&urlhash=Gcs1&isSdui=true&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BwwGbc6FbSJKzWxT6u0jYaQ%3D%3D",
+      "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/harshj-1703/2026-03-04.png",
   },
   {
-    title: "Runner-up — Aazadi ka Amrit Mahotsav SSIP Hackathon",
+    title: "Runner-up - Aazadi ka Amrit Mahotsav SSIP Hackathon",
     issuer: "SSIP Gujarat",
+    kind: "achievement",
     year: "2022",
     expiry: null,
     downloadLink: "/achievements/SSIP_Hackathon_RunnerUp.png",
     verifyLink: null,
   },
   {
-    title: "Google Cloud Ready Facilitator Program — 3rd Milestone",
-    issuer: "Google",
-    year: null,
-    expiry: null,
-    downloadLink: "/achievements/Google cloud 3rd milestone.png",
-    verifyLink: null,
-  },
-  {
     title: "Machine Learning with Python",
     issuer: "Cognitive Class (IBM)",
+    kind: "training",
     year: null,
     expiry: null,
     downloadLink: "/achievements/ML_Cognitive_Class.pdf",
-    verifyLink: null,
-  },
-  {
-    title:
-      "Student Interest Group — Leadership, Goal Setting & Change Management",
-    issuer: "SIG",
-    year: null,
-    expiry: null,
-    downloadLink: "/achievements/SIG.png",
     verifyLink: null,
   },
 ];
@@ -390,14 +419,14 @@ export const achievements: Achievement[] = [
 export const experiences: ExperienceItem[] = [
   {
     company: "Prominent Pixel / Digiclarity, LLC",
-    role: "Software Developer — Full Stack + AWS",
+    role: "Software Developer - Full Stack + AWS",
     dateLabel: "Jan 2024",
     endLabel: "Present",
     location: "Rajkot, Gujarat",
     points: [
       "Working as a Full Stack Developer with cloud technologies on AWS. Worked with JavaScript, React, and Tailwind CSS for the frontend, NodeJS for the backend, and Python for Lambda micro services.",
       "For backend integration and deployments on AWS, worked with Lambda, EC2, S3, API Gateway, CloudFront, DynamoDB, RDS (PostgreSQL), Parameter Store, Secrets Manager, Lex, and IAM roles, policies, and permissions.",
-      "Worked with CCaaS technologies on AWS, including Amazon Connect — designing IVR flows, managing queues, routing profiles, and integrating with Lambda, Lex bots, and chat/call services.",
+      "Worked with CCaaS technologies on AWS, including Amazon Connect - designing IVR flows, managing queues, routing profiles, and integrating with Lambda, Lex bots, and chat/call services.",
     ],
     tags: [
       "React",

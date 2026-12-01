@@ -39,22 +39,49 @@ function Welcome() {
         />
       </div>
 
+      {/* Scroll cue */}
+      <motion.a
+        href="#about"
+        aria-label="Scroll to About section"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 text-blue-900/70 dark:text-white/60 hover:text-blue-700 dark:hover:text-white"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4, duration: 0.6 }}
+      >
+        <span className="text-[10px] font-semibold uppercase tracking-[0.25em]">Scroll</span>
+        <motion.span
+          className="block w-5 h-8 rounded-full border-2 border-current relative"
+          aria-hidden
+        >
+          <motion.span
+            className="absolute left-1/2 top-1.5 -ml-[2px] w-1 h-1.5 rounded-full bg-current"
+            animate={{ y: [0, 10, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.span>
+      </motion.a>
+
       {/* Main content */}
       <div className="container justify-center mx-auto flex flex-col md:flex-row items-center px-4 z-10">
-        <div className="flex-shrink-0 mb-4 md:mb-0 md:mr-8 relative overflow-hidden glowing-border">
-          <motion.img
-            src="/logo.png"
+        {/* Logo: zoomed so the HJ mark fills the circle instead of floating in grey padding */}
+        <motion.div
+          className="flex-shrink-0 mb-6 md:mb-0 md:mr-10 relative w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full overflow-hidden glowing-border bg-[#c9d3d9]"
+          initial={{ opacity: 0, x: -100, rotate: -10, scale: 0.9 }}
+          animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
+          transition={{ duration: 1, type: "spring", stiffness: 80, damping: 10 }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-hero.webp"
             alt="Harsh Jolapara"
-            className="w-52 h-52 rounded-full"
-            initial={{ opacity: 0, x: -100, rotate: -10, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
-            transition={{ duration: 1, type: "spring", stiffness: 80, damping: 10 }}
+            width={176}
+            height={176}
+            className="w-full h-full object-cover"
           />
-        </div>
+        </motion.div>
         <div className="text-center md:text-left">
           <motion.h1
-            className="text-5xl font-extrabold cursor-pointer font-josefin dark:text-white text-blue-900"
-            style={{ fontSize: "80px" }}
+            className="text-5xl sm:text-6xl md:text-[80px] leading-tight font-extrabold cursor-pointer font-josefin dark:text-white text-blue-900"
             drag
             dragConstraints={{ left: -100, right: 100, top: -100, bottom: 100 }}
             initial={{ opacity: 0, x: -150 }}
@@ -64,8 +91,7 @@ function Welcome() {
             Harsh Jolapara
           </motion.h1>
           <motion.h2
-            className="text-2xl mt-4 font-semibold cursor-pointer font-playwritegbs dark:text-white text-blue-900"
-            style={{ fontSize: "40px" }}
+            className="text-2xl sm:text-3xl md:text-[40px] mt-4 font-semibold cursor-pointer font-playwritegbs dark:text-white text-blue-900"
             drag
             dragConstraints={{ left: -100, right: 100, top: -100, bottom: 100 }}
             initial={{ opacity: 0, x: 150 }}

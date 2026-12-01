@@ -32,6 +32,7 @@ export interface Project {
   description: string;
   image: string;
   link: string;
+  tags: string[];
 }
 
 export interface TechItem {
@@ -45,13 +46,17 @@ export interface TechCategory {
   items: TechItem[];
 }
 
+export type AchievementKind = "certification" | "training" | "achievement";
+
 export interface Achievement {
   title: string;
   issuer: string;
+  kind: AchievementKind;
   year: string | null;
   expiry: string | null;
   downloadLink: string | null;
   verifyLink: string | null;
+  badge?: string;
 }
 
 export interface ExperienceItem {

@@ -21,27 +21,48 @@ body {
   overflow-x: hidden;
 }
 
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 10px #3b82f6, 0 0 10px #3b82f6, 0 0 10px #3b82f6; }
-  50%       { box-shadow: 0 0 10px #3b82f6, 0 0 10px #3b82f6, 0 0 10px #3b82f6; }
+/* The site's theme is class-based (ThemeToggle), not OS-based: keep the page
+   background in sync so no light seams show between sections in dark mode. */
+html.dark body {
+  background: #000;
+  color: #ededed;
 }
 
+html:not(.dark) body {
+  background: #fff;
+  color: #171717;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Static glow: the old infinite keyframe animation had identical frames, so it only
+   forced the browser to repaint the shadow every frame without any visible change. */
 .glowing-border {
   position: relative;
   border-radius: 50%;
-  animation: glow 1.5s infinite;
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.85),
+    0 0 18px 2px rgba(59, 130, 246, 0.6);
 }
 
 @font-face {
-  font-family: 'Josefin Sans';
-  src: url('/fonts/JosefinSans-VariableFont_wght.ttf') format('truetype');
+  font-family: "Josefin Sans";
+  src: url("/fonts/JosefinSans-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Playwrite GBS';
-  src: url('/fonts/PlaywriteGBS-VariableFont_wght.ttf') format('truetype');
+  font-family: "Playwrite GBS";
+  src: url("/fonts/PlaywriteGBS-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
 }
@@ -57,12 +78,12 @@ body {
   align-items: center;
   gap: 0.4rem;
   color: white;
-  background: #0D1127;
+  background: #0d1127;
   padding: 0.6rem 1.8rem;
   border-radius: 5rem;
   border: 3px solid #3b82f6;
   font-size: 0.85rem;
-  font-family: 'Josefin Sans', sans-serif;
+  font-family: "Josefin Sans", sans-serif;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1em;
@@ -93,7 +114,7 @@ body {
   transition: opacity 0.4s 0.1s;
 }
 
-/* Override for the inline button icon — always visible, not positioned */
+/* Override for the inline button icon - always visible, not positioned */
 .voltage-button .btn-icon {
   position: static;
   width: 16px;
@@ -140,25 +161,77 @@ body {
   opacity: 0;
 }
 
-.voltage-button .dot-1 { top: 0; left: 20%; animation: fly-up 3s linear infinite; }
-.voltage-button .dot-2 { top: 0; left: 55%; animation: fly-up 3s linear infinite; animation-delay: 0.5s; }
-.voltage-button .dot-3 { top: 0; left: 80%; animation: fly-up 3s linear infinite; animation-delay: 1s; }
-.voltage-button .dot-4 { bottom: 0; left: 30%; animation: fly-down 3s linear infinite; animation-delay: 2.5s; }
-.voltage-button .dot-5 { bottom: 0; left: 65%; animation: fly-down 3s linear infinite; animation-delay: 1.5s; }
+.voltage-button .dot-1 {
+  top: 0;
+  left: 20%;
+  animation: fly-up 3s linear infinite;
+}
+.voltage-button .dot-2 {
+  top: 0;
+  left: 55%;
+  animation: fly-up 3s linear infinite;
+  animation-delay: 0.5s;
+}
+.voltage-button .dot-3 {
+  top: 0;
+  left: 80%;
+  animation: fly-up 3s linear infinite;
+  animation-delay: 1s;
+}
+.voltage-button .dot-4 {
+  bottom: 0;
+  left: 30%;
+  animation: fly-down 3s linear infinite;
+  animation-delay: 2.5s;
+}
+.voltage-button .dot-5 {
+  bottom: 0;
+  left: 65%;
+  animation: fly-down 3s linear infinite;
+  animation-delay: 1.5s;
+}
 
-@keyframes spark-1 { to { stroke-dashoffset: -1000; } }
-@keyframes spark-2 { to { stroke-dashoffset: -500; } }
+@keyframes spark-1 {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+@keyframes spark-2 {
+  to {
+    stroke-dashoffset: -500;
+  }
+}
 
 @keyframes fly-up {
-  0%        { opacity: 0; transform: translateY(0) scale(0.2); }
-  5%        { opacity: 1; transform: translateY(-1rem) scale(0.4); }
-  10%, 100% { opacity: 0; transform: translateY(-2rem) scale(0.2); }
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.2);
+  }
+  5% {
+    opacity: 1;
+    transform: translateY(-1rem) scale(0.4);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translateY(-2rem) scale(0.2);
+  }
 }
 
 @keyframes fly-down {
-  0%        { opacity: 0; transform: translateY(0) scale(0.2); }
-  5%        { opacity: 1; transform: translateY(1rem) scale(0.4); }
-  10%, 100% { opacity: 0; transform: translateY(2rem) scale(0.2); }
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.2);
+  }
+  5% {
+    opacity: 1;
+    transform: translateY(1rem) scale(0.4);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.2);
+  }
 }
 
 @media (max-width: 640px) {
