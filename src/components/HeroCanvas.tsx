@@ -24,7 +24,7 @@ export default function HeroCanvas() {
       60,
       window.innerWidth / window.innerHeight,
       0.1,
-      1000
+      1000,
     );
     camera.position.set(0, 15, 30);
     camera.lookAt(0, 0, 0);
@@ -33,11 +33,13 @@ export default function HeroCanvas() {
       canvas,
       alpha: true,
       antialias: true,
+      powerPreference: "low-power",
     });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // A thin wireframe doesn't need retina resolution; capping keeps the GPU cost low.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
 
-    const geometry = new THREE.PlaneGeometry(100, 100, 60, 60);
+    const geometry = new THREE.PlaneGeometry(100, 100, 48, 48);
     geometry.rotateX(-Math.PI / 2);
 
     const material = new THREE.MeshBasicMaterial({
@@ -50,9 +52,31 @@ export default function HeroCanvas() {
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    function animate() {
-      animationId = requestAnimationFrame(animate);
+    // Only animate while the hero is on screen and the tab is visible -
+    // otherwise this loop kept recalculating every vertex forever.
+    let onScreen = true;
+    let running = false;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
+    function start() {
+      if (running || reduceMotion || !onScreen || document.hidden) return;
+      running = true;
+      animationId = requestAnimationFrame(animate);
+    }
+    function stop() {
+      running = false;
+      cancelAnimationFrame(animationId);
+    }
+
+    function animate() {
+      if (!running) return;
+      animationId = requestAnimationFrame(animate);
+      renderFrame();
+    }
+
+    function renderFrame() {
       const time = Date.now() * 0.0005;
       const pos = mesh.geometry.attributes.position;
 
@@ -68,19 +92,33 @@ export default function HeroCanvas() {
       pos.needsUpdate = true;
 
       camera.position.x += (mouseX * 0.02 - camera.position.x) * 0.05;
-      camera.position.y +=
-        (-(mouseY * 0.02 - 15) - camera.position.y) * 0.05;
+      camera.position.y += (-(mouseY * 0.02 - 15) - camera.position.y) * 0.05;
       camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
     }
 
-    animate();
+    renderFrame(); // first frame immediately (and the only one with reduced motion)
+    start();
+
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
+    observer.observe(canvas);
+
+    function onVisibility() {
+      if (document.hidden) stop();
+      else start();
+    }
+    document.addEventListener("visibilitychange", onVisibility);
 
     function onResize() {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (!running) renderFrame();
     }
 
     function onMouseMove(e: MouseEvent) {
@@ -92,7 +130,9 @@ export default function HeroCanvas() {
     window.addEventListener("mousemove", onMouseMove);
 
     return () => {
-      cancelAnimationFrame(animationId);
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouseMove);
       renderer.dispose();

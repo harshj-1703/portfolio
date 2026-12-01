@@ -62,7 +62,7 @@ function Footer() {
               <defs>
                 <filter id="glow-resume">
                   <feGaussianBlur className="blur" result="coloredBlur" stdDeviation="2" />
-                  <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves={0.3} result="turbulence" />
+                  <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves={1} result="turbulence" />
                   <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="30" xChannelSelector="R" yChannelSelector="G" result="displace" />
                   <feMerge>
                     <feMergeNode in="coloredBlur" />
@@ -119,7 +119,7 @@ function Footer() {
               <defs>
                 <filter id="glow-cv">
                   <feGaussianBlur className="blur" result="coloredBlur" stdDeviation="2" />
-                  <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves={0.3} result="turbulence" />
+                  <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves={1} result="turbulence" />
                   <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="30" xChannelSelector="R" yChannelSelector="G" result="displace" />
                   <feMerge>
                     <feMergeNode in="coloredBlur" />
