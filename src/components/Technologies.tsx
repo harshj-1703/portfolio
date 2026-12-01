@@ -22,9 +22,6 @@ function Technologies() {
                   <h3 className="text-[11px] font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">
                     {cat.category}
                   </h3>
-                  <span className="text-[10px] font-semibold text-gray-400 dark:text-gray-500">
-                    {cat.items.length}
-                  </span>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
