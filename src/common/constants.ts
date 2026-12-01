@@ -189,73 +189,6 @@ export const technologies: TechCategory[] = [
     ],
   },
   {
-    category: "Version Control",
-    items: [
-      { name: "Git", logo: techLogos.git, doc: "https://git-scm.com/doc" },
-      {
-        name: "GitHub",
-        logo: techLogos.github,
-        doc: "https://github.com/docs",
-      },
-      {
-        name: "GitLab",
-        logo: techLogos.gitlab,
-        doc: "https://docs.gitlab.com/ee/",
-      },
-      {
-        name: "Bitbucket",
-        logo: techLogos.bitbucket,
-        doc: "https://support.atlassian.com/bitbucket-cloud/docs/overview/",
-      },
-    ],
-  },
-  {
-    category: "Tools",
-    items: [
-      {
-        name: "Postman",
-        logo: techLogos.postman,
-        doc: "https://learning.postman.com/docs/getting-started/introduction/",
-      },
-      {
-        name: "Jira",
-        logo: techLogos.jira,
-        doc: "https://support.atlassian.com/jira-software-cloud/docs/jira-software-documentation/",
-      },
-      {
-        name: "Swagger",
-        logo: techLogos.swagger,
-        doc: "https://swagger.io/docs/",
-      },
-    ],
-  },
-  {
-    category: "Databases",
-    items: [
-      { name: "MySQL", logo: techLogos.mysql, doc: "https://www.mysql.com/" },
-      {
-        name: "PostgreSQL",
-        logo: techLogos.postgreSQL,
-        doc: "https://www.postgresql.org/docs/",
-      },
-      {
-        name: "MS SQL",
-        logo: techLogos.sqlServer,
-        doc: "https://docs.microsoft.com/en-us/sql/sql-server/",
-      },
-      {
-        name: "SQLite",
-        logo: techLogos.sqlite,
-        doc: "https://www.sqlite.org/docs.html",
-      },
-      {
-        name: "MongoDB",
-        logo: techLogos.mongodb,
-        doc: "https://www.mongodb.com/",
-      },
-    ],
-  },
-  {
     category: "AWS Services",
     items: [
       { name: "EC2", logo: techLogos.ec2, doc: "https://aws.amazon.com/ec2/" },
@@ -317,6 +250,73 @@ export const technologies: TechCategory[] = [
         name: "Firebase",
         logo: techLogos.firebase,
         doc: "https://firebase.google.com/docs",
+      },
+    ],
+  },
+  {
+    category: "Databases",
+    items: [
+      { name: "MySQL", logo: techLogos.mysql, doc: "https://www.mysql.com/" },
+      {
+        name: "PostgreSQL",
+        logo: techLogos.postgreSQL,
+        doc: "https://www.postgresql.org/docs/",
+      },
+      {
+        name: "MS SQL",
+        logo: techLogos.sqlServer,
+        doc: "https://docs.microsoft.com/en-us/sql/sql-server/",
+      },
+      {
+        name: "SQLite",
+        logo: techLogos.sqlite,
+        doc: "https://www.sqlite.org/docs.html",
+      },
+      {
+        name: "MongoDB",
+        logo: techLogos.mongodb,
+        doc: "https://www.mongodb.com/",
+      },
+    ],
+  },
+  {
+    category: "Version Control & Hosting",
+    items: [
+      { name: "Git", logo: techLogos.git, doc: "https://git-scm.com/doc" },
+      {
+        name: "GitHub",
+        logo: techLogos.github,
+        doc: "https://github.com/docs",
+      },
+      {
+        name: "GitLab",
+        logo: techLogos.gitlab,
+        doc: "https://docs.gitlab.com/ee/",
+      },
+      {
+        name: "Bitbucket",
+        logo: techLogos.bitbucket,
+        doc: "https://support.atlassian.com/bitbucket-cloud/docs/overview/",
+      },
+    ],
+  },
+  {
+    category: "Tools",
+    items: [
+      {
+        name: "Postman",
+        logo: techLogos.postman,
+        doc: "https://learning.postman.com/docs/getting-started/introduction/",
+      },
+      {
+        name: "Jira",
+        logo: techLogos.jira,
+        doc: "https://support.atlassian.com/jira-software-cloud/docs/jira-software-documentation/",
+      },
+      {
+        name: "Swagger",
+        logo: techLogos.swagger,
+        doc: "https://swagger.io/docs/",
       },
     ],
   }
