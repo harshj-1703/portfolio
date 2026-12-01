@@ -270,16 +270,6 @@ export const technologies: TechCategory[] = [
     ],
   },
   {
-    category: "BaaS",
-    items: [
-      {
-        name: "Firebase",
-        logo: techLogos.firebase,
-        doc: "https://firebase.google.com/docs",
-      },
-    ],
-  },
-  {
     category: "Version Control",
     items: [
       { name: "Git", logo: techLogos.git, doc: "https://git-scm.com/doc" },
@@ -320,6 +310,16 @@ export const technologies: TechCategory[] = [
       },
     ],
   },
+  {
+    category: "Backend As A Service",
+    items: [
+      {
+        name: "Firebase",
+        logo: techLogos.firebase,
+        doc: "https://firebase.google.com/docs",
+      },
+    ],
+  }
 ];
 
 export const AWS_SAA_LINK =
