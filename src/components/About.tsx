@@ -20,7 +20,8 @@ function About() {
           <Reveal delay={0.05}>
             <p className="text-lg md:text-xl font-light leading-relaxed">
               Jay Hind! I&apos;m <strong>Harsh Jolapara</strong>, an{" "}
-              <strong>AWS Certified Solutions Architect – Associate</strong> and{" "}
+              <strong>AWS Certified Solutions Architect – Associate</strong>,{" "}
+              <strong>Developer – Associate</strong> and{" "}
               <strong>Cloud Practitioner</strong>, and a Software Engineer with 3 years of
               experience specializing in <strong>Full Stack Development</strong>,{" "}
               <strong>Cloud (AWS)</strong>,{" "}

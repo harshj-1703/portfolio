@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import PageChrome from "@/components/motion/PageChrome";
 
 const description =
-  "Harsh Jolapara - AWS Certified Solutions Architect – Associate & AWS Certified Cloud Practitioner. " +
+  "Harsh Jolapara - AWS Certified Solutions Architect – Associate, AWS Certified Developer – Associate & AWS Certified Cloud Practitioner. " +
   "Software Engineer with 3 years in Full Stack Development (MERN), AWS Cloud, CCaaS (Amazon Connect, " +
   "Amazon Lex & Agentic CX Designer) and AI Agent Development. Patent and copyright holder.";
 
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   keywords: [
     "Harsh Jolapara",
     "AWS Certified Solutions Architect Associate",
+    "AWS Certified Developer Associate",
     "AWS Certified Cloud Practitioner",
     "Software Engineer",
     "Full Stack Developer",
