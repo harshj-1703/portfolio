@@ -32,7 +32,12 @@ const kindStyle: Record<AchievementKind, { label: string; icon: React.ReactNode;
 
 function FeaturedCert({ item, index }: { item: Achievement; index: number }) {
   return (
-    <Reveal delay={index * 0.12} from="scale">
+    <Reveal
+      delay={index * 0.12}
+      from="scale"
+      // centre the last card when an odd number leaves it alone on its row
+      className="lg:last:odd:col-span-2 lg:last:odd:w-[calc(50%-0.75rem)] lg:last:odd:mx-auto"
+    >
       <motion.div
         whileHover={{ y: -6 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
