@@ -189,32 +189,6 @@ export const technologies: TechCategory[] = [
     ],
   },
   {
-    category: "Databases",
-    items: [
-      { name: "MySQL", logo: techLogos.mysql, doc: "https://www.mysql.com/" },
-      {
-        name: "PostgreSQL",
-        logo: techLogos.postgreSQL,
-        doc: "https://www.postgresql.org/docs/",
-      },
-      {
-        name: "MS SQL",
-        logo: techLogos.sqlServer,
-        doc: "https://docs.microsoft.com/en-us/sql/sql-server/",
-      },
-      {
-        name: "SQLite",
-        logo: techLogos.sqlite,
-        doc: "https://www.sqlite.org/docs.html",
-      },
-      {
-        name: "MongoDB",
-        logo: techLogos.mongodb,
-        doc: "https://www.mongodb.com/",
-      },
-    ],
-  },
-  {
     category: "AWS Services",
     items: [
       { name: "EC2", logo: techLogos.ec2, doc: "https://aws.amazon.com/ec2/" },
@@ -270,7 +244,7 @@ export const technologies: TechCategory[] = [
     ],
   },
   {
-    category: "BaaS",
+    category: "Backend As A Service",
     items: [
       {
         name: "Firebase",
@@ -280,7 +254,33 @@ export const technologies: TechCategory[] = [
     ],
   },
   {
-    category: "Version Control",
+    category: "Databases",
+    items: [
+      { name: "MySQL", logo: techLogos.mysql, doc: "https://www.mysql.com/" },
+      {
+        name: "PostgreSQL",
+        logo: techLogos.postgreSQL,
+        doc: "https://www.postgresql.org/docs/",
+      },
+      {
+        name: "MS SQL",
+        logo: techLogos.sqlServer,
+        doc: "https://docs.microsoft.com/en-us/sql/sql-server/",
+      },
+      {
+        name: "SQLite",
+        logo: techLogos.sqlite,
+        doc: "https://www.sqlite.org/docs.html",
+      },
+      {
+        name: "MongoDB",
+        logo: techLogos.mongodb,
+        doc: "https://www.mongodb.com/",
+      },
+    ],
+  },
+  {
+    category: "Version Control & Hosting",
     items: [
       { name: "Git", logo: techLogos.git, doc: "https://git-scm.com/doc" },
       {
@@ -319,15 +319,27 @@ export const technologies: TechCategory[] = [
         doc: "https://swagger.io/docs/",
       },
     ],
-  },
+  }
 ];
 
 export const AWS_SAA_LINK =
   "https://www.credly.com/badges/ac14b524-0f95-4853-900d-7222f4a1851f/public_url";
+export const AWS_DVA_LINK =
+  "https://www.credly.com/badges/aab763df-c19f-41bb-b1e9-72948527a262/public_url";
 export const AWS_CCP_LINK =
   "https://www.credly.com/badges/93836703-4772-42d2-b6d9-97477fc2a85b/public_url";
 
 export const achievements: Achievement[] = [
+  {
+    title: "AWS Certified Developer – Associate",
+    issuer: "Amazon Web Services (AWS)",
+    kind: "certification",
+    year: "Dec 27, 2026",
+    expiry: "Dec 27, 2029",
+    downloadLink: null,
+    verifyLink: AWS_DVA_LINK,
+    badge: "/badges/aws-developer-associate.png",
+  },
   {
     title: "AWS Certified Solutions Architect – Associate",
     issuer: "Amazon Web Services (AWS)",
@@ -343,7 +355,7 @@ export const achievements: Achievement[] = [
     issuer: "Amazon Web Services (AWS)",
     kind: "certification",
     year: "Feb 2026",
-    expiry: "Nov 29, 2029",
+    expiry: "Dec 27, 2029",
     downloadLink: null,
     verifyLink: AWS_CCP_LINK,
     badge: "/badges/aws-cloud-practitioner.png",
